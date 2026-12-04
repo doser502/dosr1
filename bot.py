@@ -294,7 +294,15 @@ def main():
         sys.exit("WEBHOOKS_JSON is not set")
     webhooks = json.loads(raw)
     state = load_state()
-    run_feeds(webhooks, state)
+    # news/articles go out once a day (the workflow still runs hourly for azkar)
+    now = datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    if os.environ.get("FORCE_FEEDS") == "1" or (
+            now.hour >= CONFIG.get("feeds_utc_hour", 6) and state.get("feeds_day") != today):
+        run_feeds(webhooks, state)
+        state["feeds_day"] = today
+    else:
+        print("[feeds] already posted today / not time yet")
     run_azkar(webhooks, state)
     save_state(state)
 
