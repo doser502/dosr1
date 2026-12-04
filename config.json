@@ -1,0 +1,38 @@
+{
+  "username": "dosr",
+  "max_new_per_feed": 3,
+  "channels": {
+    "pentest":      {"color": 15158332, "feeds": [{"name": "Rapid7 Blog", "url": "https://www.rapid7.com/blog/rss/"}]},
+    "web_hacking":  {"color": 15158332, "feeds": [{"name": "PortSwigger Research", "url": "https://portswigger.net/research/rss"}]},
+    "vulns":        {"color": 15158332, "feeds": [{"name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews",
+                                                   "include": ["vulnerab", "cve-", "exploit", "flaw", "zero-day", "0-day", "rce", "patch"]}]},
+    "ctf":          {"color": 15158332, "feeds": [{"name": "CTFtime – Upcoming CTFs", "url": "https://ctftime.org/event/list/upcoming/rss/"}]},
+
+    "defense":      {"color": 3447003, "feeds": [{"name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/feed/"}]},
+    "threat_hunting": {"color": 3447003, "feeds": [{"name": "SANS Internet Storm Center", "url": "https://isc.sans.edu/rssfeed.xml"}]},
+    "siem":         {"color": 3447003, "feeds": [{"name": "Elastic Security Labs", "url": "https://www.elastic.co/security-labs/rss/feed.xml"}]},
+    "incident_response": {"color": 3447003, "feeds": [{"name": "The DFIR Report", "url": "https://thedfirreport.com/feed/"}]},
+    "malware":      {"color": 3447003, "feeds": [{"name": "Malwarebytes Labs", "url": "https://www.malwarebytes.com/blog/feed/index.xml"}]},
+
+    "python":       {"color": 3066993, "feeds": [{"name": "Real Python", "url": "https://realpython.com/atom.xml"}]},
+    "webdev":       {"color": 3066993, "feeds": [{"name": "Smashing Magazine", "url": "https://www.smashingmagazine.com/feed/"}]},
+    "java_cpp":     {"color": 3066993, "feeds": [{"name": "Inside Java", "url": "https://inside.java/feed.xml"},
+                                                 {"name": "isocpp.org", "url": "https://isocpp.org/blog/rss"}]},
+
+    "news":         {"color": 10181046, "feeds": [{"name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews"},
+                                                  {"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/"},
+                                                  {"name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/"}]},
+
+    "linux":        {"color": 15844367, "feeds": [{"name": "Phoronix", "url": "https://www.phoronix.com/rss.php"}]},
+    "windows":      {"color": 15844367, "feeds": [{"name": "BleepingComputer – Windows", "url": "https://www.bleepingcomputer.com/feed/",
+                                                   "include": ["windows", "microsoft", "active directory", "powershell"]}]}
+  },
+  "azkar": {
+    "channel": "azkar",
+    "color": 2067276,
+    "morning_utc_hour": 3,
+    "evening_utc_hour": 12,
+    "ayah_utc_hours": [6, 18],
+    "friday_utc_hour": 7
+  }
+}
