@@ -286,6 +286,59 @@ def run_azkar(webhooks, state):
         except Exception as e:
             print(f"[azkar error] {job}: {e}", file=sys.stderr)
 
+
+# --------------------------------------------------------------------------- weekly challenge
+
+CHALLENGES = [
+    ("🐧 Linux", "OverTheWire Bandit – المستويات 0 إلى 5", "https://overthewire.org/wargames/bandit/", "سطر الأوامر، قراءة الملفات المخفية والغريبة"),
+    ("🕸️ Web", "PortSwigger – SQL injection في WHERE clause", "https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data", "أول لاب SQLi، مجاني بعد التسجيل"),
+    ("🔍 Forensics", "picoCTF – General Skills و Forensics (Easy)", "https://play.picoctf.org/practice", "اختر أي 3 تحديات Forensics مستوى Easy"),
+    ("🎯 Pentest", "TryHackMe – Blue", "https://tryhackme.com/room/blue", "استغلال EternalBlue على ويندوز"),
+    ("🐧 Linux", "OverTheWire Bandit – المستويات 6 إلى 12", "https://overthewire.org/wargames/bandit/", "find و grep و الضغط وفك الضغط"),
+    ("🕸️ Web", "PortSwigger – Reflected XSS بدون ترميز", "https://portswigger.net/web-security/cross-site-scripting/reflected/lab-html-context-nothing-encoded", "أول لاب XSS"),
+    ("🔐 Crypto", "CryptoHack – Introduction & General", "https://cryptohack.org/courses/", "XOR، Base64 وأساسيات التشفير"),
+    ("🛡️ Blue Team", "TryHackMe – Wireshark: The Basics", "https://tryhackme.com/room/wiresharkthebasics", "تحليل الحزم وفلترة الترافيك"),
+    ("🎯 Pentest", "TryHackMe – Vulnversity", "https://tryhackme.com/room/vulnversity", "استطلاع، رفع ملفات، وتصعيد صلاحيات"),
+    ("🕸️ Web", "PortSwigger – Path traversal (simple case)", "https://portswigger.net/web-security/file-path-traversal/lab-simple", "قراءة ملفات السيرفر"),
+    ("🔎 OSINT", "TryHackMe – OhSINTed", "https://tryhackme.com/room/ohsint", "جمع المعلومات من صورة واحدة"),
+    ("🛡️ Blue Team", "TryHackMe – Splunk: Basics", "https://tryhackme.com/room/splunk101", "البحث في السجلات واكتشاف الهجمات"),
+    ("🐍 Python", "picoCTF – تحديات Reverse Engineering سهلة", "https://play.picoctf.org/practice", "حل 2 تحديات Reverse بسكربت بايثون"),
+    ("🎯 Pentest", "TryHackMe – Kenobi", "https://tryhackme.com/room/kenobi", "Samba و ProFTPd وتصعيد عبر PATH"),
+    ("🕸️ Web", "PortSwigger – OS command injection (simple case)", "https://portswigger.net/web-security/os-command-injection/lab-simple", "تنفيذ أوامر على السيرفر"),
+    ("🦠 Malware", "TryHackMe – Intro to Malware Analysis", "https://tryhackme.com/room/intromalwareanalysis", "تحليل ثابت وديناميكي أساسي"),
+    ("🐧 Linux", "OverTheWire Bandit – المستويات 13 إلى 20", "https://overthewire.org/wargames/bandit/", "SSH keys، الشبكات، و setuid"),
+    ("🎯 Pentest", "TryHackMe – Steel Mountain", "https://tryhackme.com/room/steelmountain", "ويندوز، Metasploit، و PowerUp"),
+    ("🛡️ Blue Team", "TryHackMe – MITRE", "https://tryhackme.com/room/mitre", "إطار ATT&CK وربط التقنيات"),
+    ("🕸️ Web", "PortSwigger – Username enumeration via different responses", "https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-different-responses", "هجمات المصادقة مع Burp Intruder"),
+]
+
+
+def run_weekly_challenge(webhooks, state):
+    cfg = CONFIG.get("weekly_challenge")
+    if not cfg:
+        return
+    url = webhooks.get(cfg["channel"])
+    if not url:
+        print("[skip] no weekly challenge webhook")
+        return
+    now = datetime.now(timezone.utc)
+    year, week, _ = now.isocalendar()
+    key = f"{year}-W{week}"
+    if now.weekday() != cfg.get("weekday", 0) or now.hour < cfg.get("utc_hour", 15):
+        return
+    if state.get("challenge_week") == key:
+        return
+    cat, title, link, hint = CHALLENGES[(year * 53 + week) % len(CHALLENGES)]
+    desc = (f"**{cat}**\n\n🎯 **التحدي:** [{title}]({link})\n💡 **عن وش:** {hint}\n\n"
+            "📌 **القوانين:**\n• حل التحدي خلال الأسبوع\n"
+            "• شارك طريقتك (بدون الفلاق مباشرة) في هذا الروم، واستخدم ||سبويلر|| لأي حل\n"
+            "• أول 3 يحلونه ويشرحون الطريقة لهم تقدير من الإدارة 🏆\n\nبالتوفيق يا أبطال! 🚀")
+    embed = {"title": f"🚩 تحدي الأسبوع – {key}", "url": link, "description": desc,
+             "color": cfg.get("color", 15158332), "footer": FOOTER}
+    if post_webhook(url, {"embeds": [embed]}):
+        state["challenge_week"] = key
+        print(f"[ok] weekly challenge {key}: {title}")
+
 # --------------------------------------------------------------------------- main
 
 def main():
@@ -304,6 +357,10 @@ def main():
     else:
         print("[feeds] already posted today / not time yet")
     run_azkar(webhooks, state)
+    try:
+        run_weekly_challenge(webhooks, state)
+    except Exception as e:
+        print(f"[challenge error] {e}", file=sys.stderr)
     save_state(state)
 
 

@@ -229,5 +229,11 @@
     ],
     "friday_utc_hour": 7
   },
-  "feeds_utc_hour": 6
+  "feeds_utc_hour": 6,
+  "weekly_challenge": {
+    "channel": "ctf",
+    "weekday": 0,
+    "utc_hour": 15,
+    "color": 10181046
+  }
 }
